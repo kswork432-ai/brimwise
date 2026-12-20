@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brimwise · Every rupee, accounted for</title>
+    <meta
+      name="description"
+      content="Log every expense in seconds. Speak it, snap the bill or scan to pay, and Brimwise shows exactly where your money went. Free, no ads, in English and Hindi." />
+    <meta name="theme-color" content="#17b8a6" />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- The app's own icons (Tabler), drawn once and reused below. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <g id="i-download" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /><path d="M7 11l5 5l5 -5" /><path d="M12 4l0 12" /></g>
+        <g id="i-voice" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5" /><path d="M5 10a7 7 0 0 0 14 0" /><path d="M8 21l8 0" /><path d="M12 17l0 4" /></g>
+        <g id="i-photo" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" /><path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></g>
+        <g id="i-type" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2l0 -8" /><path d="M6 10l0 .01" /><path d="M10 10l0 .01" /><path d="M14 10l0 .01" /><path d="M18 10l0 .01" /><path d="M6 14l0 .01" /><path d="M18 14l0 .01" /><path d="M10 14l4 .01" /></g>
+        <g id="i-qr" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /><path d="M7 17l0 .01" /><path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /><path d="M7 7l0 .01" /><path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /><path d="M17 7l0 .01" /><path d="M14 14l3 0" /><path d="M20 14l0 .01" /><path d="M14 14l0 3" /><path d="M14 20l3 0" /><path d="M17 17l3 0" /><path d="M20 17l0 3" /></g>
+        <g id="i-home" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></g>
+        <g id="i-food" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h8l-1 9h-6z" /><path d="M7 18h2v3h-2z" /><path d="M20 3v12h-5c-.023 -3.681 .184 -7.406 5 -12z" /><path d="M20 15v6h-1v-3" /><path d="M8 12v6" /></g>
+        <g id="i-bolt" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /></g>
+        <g id="i-car" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" /></g>
+        <g id="i-bag" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z" /><path d="M9 11v-5a3 3 0 0 1 6 0v5" /></g>
+        <g id="i-bell" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></g>
+        <g id="i-lock" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6" /><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M8 11v-4a4 4 0 1 1 8 0v4" /></g>
+        <g id="i-shield" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" /><path d="M9 12l2 2l4 -4" /></g>
+        <g id="i-trash" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l16 0" /><path d="M10 11l0 6" /><path d="M14 11l0 6" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></g>
+      </defs>
+    </svg>
+
+    <div class="bar">
+      <nav class="glass">
+        <a class="brand" href="./"><img src="icon.png" alt="" />Brimwise</a>
+        <a href="#add">Features</a>
+        <a href="#private">Privacy</a>
+        <a href="#faq">Questions</a>
+        <a class="button small" href="https://github.com/kswork432-ai/brimwise/releases/latest/download/brimwise.apk" download>Download</a>
+      </nav>
+    </div>
+
+    <main class="wrap">
+      <!-- Hero -->
+      <div class="hero">
+        <div>
+          <span class="pill">Free · No ads · English &amp; हिन्दी</span>
+          <h1>Every rupee, <em>accounted for.</em></h1>
+          <p class="lead">
+            Speak it, snap it or scan to pay. Brimwise logs every expense in seconds and shows you
+            exactly where your money went.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://github.com/kswork432-ai/brimwise/releases/latest/download/brimwise.apk" download
+              ><svg viewBox="0 0 24 24"><use href="#i-download" /></svg>Download for Android</a
+            >
+            <a class="button ghost" href="#add">See how it works</a>
+          </div>
+          <div class="facts"><span>No SMS access</span><span>Data never sold</span><span>Automatic updates</span></div>
+        </div>
+
+        <div class="stage rise">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="row" style="margin-bottom: 0.7rem">
+                <b style="font-size: 1.05rem">December</b>
+                <span class="muted">Home</span>
+              </div>
+
+              <div class="card">
+                <span class="label">Spent this month</span>
+                <div class="big">₹18,450</div>
+                <div class="good">₹1,200 less than at this point last month</div>
+                <div class="jar-wrap" style="margin-top: 0.6rem">
+                  <svg class="jar" viewBox="0 0 200 240">
+                    <defs>
+                      <clipPath id="jar-body">
+                        <path d="M56 62 H144 Q160 62 160 80 V200 Q160 226 134 226 H66 Q40 226 40 200 V80 Q40 62 56 62 Z" />
+                      </clipPath>
+                    </defs>
+                    <path d="M56 62 H144 Q160 62 160 80 V200 Q160 226 134 226 H66 Q40 226 40 200 V80 Q40 62 56 62 Z" fill="rgba(255,255,255,0.35)" />
+                    <g clip-path="url(#jar-body)">
+                      <rect x="0" y="176" width="200" height="60" fill="#f2694b" />
+                      <rect x="0" y="132" width="200" height="44" fill="#4f86f0" />
+                      <rect x="0" y="101" width="200" height="31" fill="#8e6fe8" />
+                      <rect x="0" y="86" width="200" height="15" fill="#cc8e0e" />
+                      <g class="wave">
+                        <path d="M-200 80 q25 -7 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V87 H-200 Z" fill="#de6ba5" />
+                      </g>
+                      <rect x="0" y="175.5" width="200" height="1.5" fill="rgba(255,255,255,0.75)" />
+                      <rect x="0" y="131.5" width="200" height="1.5" fill="rgba(255,255,255,0.75)" />
+                      <rect x="0" y="100.5" width="200" height="1.5" fill="rgba(255,255,255,0.75)" />
+                      <rect x="0" y="85.5" width="200" height="1.5" fill="rgba(255,255,255,0.75)" />
+                    </g>
+                    <path d="M56 62 H144 Q160 62 160 80 V200 Q160 226 134 226 H66 Q40 226 40 200 V80 Q40 62 56 62 Z" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="3" />
+                    <path d="M54 90 V190" stroke="rgba(255,255,255,0.7)" stroke-width="6" stroke-linecap="round" />
+                    <rect x="62" y="34" width="76" height="24" rx="9" fill="#17b8a6" />
+                  </svg>
+                  <div class="legend">
+                    <div><span><i class="dot" style="background: var(--food)"></i>Food</span><b>₹6,200</b></div>
+                    <div><span><i class="dot" style="background: var(--home)"></i>Home</span><b>₹5,400</b></div>
+                    <div><span><i class="dot" style="background: var(--bills)"></i>Bills</span><b>₹3,850</b></div>
+                    <div><span><i class="dot" style="background: var(--travel)"></i>Travel</span><b>₹1,800</b></div>
+                    <div><span><i class="dot" style="background: var(--shopping)"></i>Shopping</span><b>₹1,200</b></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card list">
+                <span class="label">Today</span>
+                <div class="row">
+                  <span style="display: flex; align-items: center"><i class="chip" style="background: var(--food)"><svg viewBox="0 0 24 24"><use href="#i-food" /></svg></i>Groceries</span><b>₹640</b>
+                </div>
+                <div class="row">
+                  <span style="display: flex; align-items: center"><i class="chip" style="background: var(--travel)"><svg viewBox="0 0 24 24"><use href="#i-car" /></svg></i>Auto</span><b>₹120</b>
+                </div>
+                <div class="row">
+                  <span style="display: flex; align-items: center"><i class="chip" style="background: var(--bills)"><svg viewBox="0 0 24 24"><use href="#i-bolt" /></svg></i>Electricity</span><b>₹1,450</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Film -->
+      <section id="film">
+        <div class="head rise">
+          <span class="kicker">Watch</span>
+          <h2>Thirty seconds. The whole story.</h2>
+          <p>See how Brimwise turns every payment into a clear picture of your month.</p>
+        </div>
+        <div class="film rise">
+          <div class="lang" role="group" aria-label="Video language">
+            <button type="button" class="on" data-lang="en">English</button>
+            <button type="button" data-lang="hi" lang="hi">हिंदी</button>
+          </div>
+          <div class="screen">
+            <video id="film-video" controls playsinline preload="metadata" poster="film-poster.jpg">
+              <source src="film-en.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <!-- Four ways to add -->
+      <section id="add">
+        <div class="head rise">
+          <span class="kicker">Capture</span>
+          <h2>Logged before your chai cools.</h2>
+          <p>Four ways in. Brimwise fills in the amount, category and date. You just tap save.</p>
+        </div>
+        <div class="ways">
+          <div class="way glass rise">
+            <span class="icon"><svg viewBox="0 0 24 24"><use href="#i-voice" /></svg></span>
+            <h3>Say it</h3>
+            <p>Speak naturally, in English or Hindi. Brimwise does the rest.</p>
+            <div class="bubble"><small>“Two fifty for groceries”</small><b>₹250 · Groceries</b></div>
+          </div>
+          <div class="way glass rise">
+            <span class="icon"><svg viewBox="0 0 24 24"><use href="#i-photo" /></svg></span>
+            <h3>Snap the bill</h3>
+            <p>Point, shoot, done. The total, shop and date come straight off the bill.</p>
+            <div class="bubble"><small>Bill read</small><b>₹1,180 · Restaurant</b></div>
+          </div>
+          <div class="way glass rise">
+            <span class="icon"><svg viewBox="0 0 24 24"><use href="#i-type" /></svg></span>
+            <h3>Type it</h3>
+            <p>“chai 20” is all it takes. Brimwise learns your categories as you go.</p>
+            <div class="bubble"><small>chai 20</small><b>₹20 · Tea &amp; snacks</b></div>
+          </div>
+          <div class="way glass rise">
+            <span class="icon"><svg viewBox="0 0 24 24"><use href="#i-qr" /></svg></span>
+            <h3>Scan &amp; pay</h3>
+            <p>Scan any UPI QR. The expense is logged, then your UPI app opens to pay.</p>
+            <div class="bubble"><small>Paying Sharma Stores</small><b>₹340 logged · Opening UPI</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Insights -->
+      <section>
+        <div class="split">
+          <div class="rise">
+            <span class="kicker">Insight</span>
+            <h2>The whole month, in one glance.</h2>
+            <p>No spreadsheets. No guesswork. See where it went, how you are tracking and where to cut back.</p>
+            <ul class="ticks">
+              <li>Every category, broken down to the last entry</li>
+              <li>This month against last, compared to the same date</li>
+              <li>Spending limits that warn you before you cross them</li>
+            </ul>
+          </div>
+          <div class="stage rise">
+            <div class="phone" aria-hidden="true">
+              <div class="screen">
+                <div class="row" style="margin-bottom: 0.7rem">
+                  <b style="font-size: 1.05rem">Insights</b>
+                  <span class="muted">December</span>
+                </div>
+                <div class="card">
+                  <span class="label">Where it went</span>
+                  <div class="row" style="gap: 0.8rem; margin-top: 0.6rem">
+                    <div class="donut"></div>
+                    <div class="legend">
+                      <div><span><i class="dot" style="background: var(--food)"></i>Food</span><b>34%</b></div>
+                      <div><span><i class="dot" style="background: var(--home)"></i>Home</span><b>29%</b></div>
+                      <div><span><i class="dot" style="background: var(--bills)"></i>Bills</span><b>21%</b></div>
+                      <div><span><i class="dot" style="background: var(--travel)"></i>Travel</span><b>10%</b></div>
+                      <div><span><i class="dot" style="background: var(--shopping)"></i>Shopping</span><b>6%</b></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <span class="label">Week by week</span>
+                  <div class="weeks">
+                    <div style="height: 70%"><span>W1</span></div>
+                    <div style="height: 52%"><span>W2</span></div>
+                    <div style="height: 88%"><span>W3</span></div>
+                    <div style="height: 40%"><span>W4</span></div>
+                    <div class="last" style="height: 76%"><span>Nov</span></div>
+                  </div>
+                  <div style="height: 1.3rem"></div>
+                </div>
+                <div class="card">
+                  <div class="row"><span class="label">Food limit</span><b>₹6,200 of ₹8,000</b></div>
+                  <div style="height: 8px; border-radius: 99px; background: var(--mark); margin-top: 0.6rem">
+                    <div style="width: 77%; height: 100%; border-radius: 99px; background: var(--food)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Widget -->
+      <section>
+        <div class="split flip">
+          <div class="rise">
+            <span class="kicker">Home screen widget</span>
+            <h2>Your month, on your home screen.</h2>
+            <p>
+              Check what you have spent and log an expense in one tap, without opening the app. It
+              matches your light or dark theme.
+            </p>
+          </div>
+          <div class="widgets rise" aria-hidden="true">
+            <div class="widget">
+              <div class="top">
+                <div class="row"><span>Brimwise</span><span>December</span></div>
+                <div class="amount">₹18,450</div>
+                <div class="compare">₹1,200 less than last month</div>
+                <div class="track"><div></div></div>
+              </div>
+              <div class="buttons">
+                <div><i><svg viewBox="0 0 24 24"><use href="#i-qr" /></svg></i>Pay</div>
+                <div><i><svg viewBox="0 0 24 24"><use href="#i-voice" /></svg></i>Speak</div>
+                <div><i><svg viewBox="0 0 24 24"><use href="#i-photo" /></svg></i>Photo</div>
+                <div><i><svg viewBox="0 0 24 24"><use href="#i-type" /></svg></i>Type</div>
+              </div>
+            </div>
+            <div class="widget dark">
+              <div class="top">
+                <div class="row"><span>Brimwise</span><span>December</span></div>
+                <div class="amount">₹18,450</div>
+                <div class="compare">₹1,200 less than last month</div>
+                <div class="track"><div></div></div>
+              </div>
+              <div class="buttons">
+                <div><i><svg viewBox="0 0 24 24"><use href="#i-qr" /></svg></i>Pay</div>
+                <div><i><svg viewBox="0 0 24 24"><use href="#i-voice" /></svg></i>Speak</div>
+                <div><i><svg viewBox="0 0 24 24"><use href="#i-photo" /></svg></i>Photo</div>
+                <div><i><svg viewBox="0 0 24 24"><use href="#i-type" /></svg></i>Type</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reminders -->
+      <section>
+        <div class="split">
+          <div class="rise">
+            <span class="kicker">Reminders</span>
+            <h2>Rent, EMIs, bills. Never late again.</h2>
+            <p>Set it once. Brimwise reminds you on the day, at the exact minute you choose.</p>
+            <ul class="ticks">
+              <li>Nothing counts as spent until you confirm it is paid</li>
+              <li>Daily, weekly, monthly or yearly</li>
+            </ul>
+          </div>
+          <div class="rise" aria-hidden="true">
+            <div class="reminder glass">
+              <div class="row">
+                <i class="chip" style="background: var(--home)"><svg viewBox="0 0 24 24"><use href="#i-home" /></svg></i>
+                <div><b>Rent</b><div class="amount">₹15,000</div></div>
+                <div class="when">Due today<br />9:00 AM</div>
+              </div>
+              <div class="choices"><span>Paid</span><span>Not yet</span></div>
+            </div>
+            <div class="reminder glass">
+              <div class="row">
+                <i class="chip" style="background: var(--bills)"><svg viewBox="0 0 24 24"><use href="#i-bell" /></svg></i>
+                <div><b>Phone bill</b><div class="amount">₹399</div></div>
+                <div class="when">In 3 days</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy -->
+      <section id="private">
+        <div class="head rise">
+          <span class="kicker">Privacy</span>
+          <h2>Your money. Your business.</h2>
+          <p>Brimwise is built to know as little about you as possible.</p>
+        </div>
+        <div class="trust">
+          <div class="glass rise">
+            <span class="icon"><svg viewBox="0 0 24 24"><use href="#i-lock" /></svg></span>
+            <h3>No SMS. Ever.</h3>
+            <p>Brimwise never touches your messages, bank apps or contacts. You decide what goes in.</p>
+          </div>
+          <div class="glass rise">
+            <span class="icon"><svg viewBox="0 0 24 24"><use href="#i-shield" /></svg></span>
+            <h3>No ads. Nothing sold.</h3>
+            <p>No ads, no trackers, no data brokers. Your records are locked to your account alone.</p>
+          </div>
+          <div class="glass rise">
+            <span class="icon"><svg viewBox="0 0 24 24"><use href="#i-trash" /></svg></span>
+            <h3>Gone when you say so.</h3>
+            <p>Delete your account from Settings, and every record goes with it. Permanently.</p>
+          </div>
+        </div>
+        <p style="text-align: center; margin-top: 1.5rem"><a href="privacy.html">Read the privacy policy →</a></p>
+      </section>
+
+      <!-- Questions -->
+      <section id="faq">
+        <div class="head rise">
+          <span class="kicker">FAQ</span>
+          <h2>Questions, answered.</h2>
+        </div>
+        <div class="faq">
+          <details class="glass">
+            <summary>Is Brimwise free?</summary>
+            <p>Yes. Free to download and use. No ads, no subscription.</p>
+          </details>
+          <details class="glass">
+            <summary>Is my data safe?</summary>
+            <p>
+              Your records travel over an encrypted connection and are locked to your account. No
+              other user can ever see them, and nothing is sold or shared for marketing.
+            </p>
+          </details>
+          <details class="glass">
+            <summary>How do I install it?</summary>
+            <p>
+              On your phone, tap Download for Android, open the file and tap Install. If prompted,
+              allow your browser to install apps. It takes under a minute, and you only do it once.
+            </p>
+          </details>
+          <details class="glass">
+            <summary>Why isn't it on the Play Store?</summary>
+            <p>
+              Not yet. Until then, download it directly from this page. Android flags any app
+              installed outside the Play Store as coming from an unknown source. That is expected:
+              tap Install anyway.
+            </p>
+          </details>
+          <details class="glass">
+            <summary>How do updates work?</summary>
+            <p>Most updates install themselves. Just reopen the app.</p>
+          </details>
+          <details class="glass">
+            <summary>Does it work in Hindi?</summary>
+            <p>Fully. Switch between English and हिन्दी anytime, and speak your expenses in either.</p>
+          </details>
+          <details class="glass">
+            <summary>Is there an iPhone version?</summary>
+            <p>Not yet. Brimwise is available on Android for now.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Closing call -->
+      <section>
+        <div class="cta rise">
+          <h2>Take control of your money in 60 seconds.</h2>
+          <p>Download Brimwise, sign in with Google and log your first expense.</p>
+          <a class="button" href="https://github.com/kswork432-ai/brimwise/releases/latest/download/brimwise.apk" download
+            ><svg viewBox="0 0 24 24"><use href="#i-download" /></svg>Download for Android</a
+          >
+        </div>
+      </section>
+
+      <footer>
+        <a class="brand" href="./"><img src="icon.png" alt="" />Brimwise</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:kswork432@gmail.com">Contact</a>
+        <span>© 2026 Brimwise</span>
+      </footer>
+    </main>
+
+    <script>
+      // Things rise gently into view as you scroll. Without this script everything simply shows.
+      const items = document.querySelectorAll('.rise');
+      if ('IntersectionObserver' in window) {
+        const watch = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                watch.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.15 },
+        );
+        items.forEach((item) => watch.observe(item));
+      } else {
+        items.forEach((item) => item.classList.add('in'));
+      }
+    </script>
+    <script>
+      (function () {
+        var v = document.getElementById('film-video');
+        var buttons = document.querySelectorAll('.lang button');
+        buttons.forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (b.classList.contains('on')) return;
+            buttons.forEach(function (x) { x.classList.toggle('on', x === b); });
+            var hi = b.dataset.lang === 'hi';
+            var playing = !v.paused;
+            v.poster = hi ? 'film-poster-hi.jpg' : 'film-poster.jpg';
+            v.src = hi ? 'film-hi.mp4' : 'film-en.mp4';
+            v.load();
+            if (playing) v.play();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
