@@ -38,6 +38,7 @@
         <a href="#add">Features</a>
         <a href="#private">Privacy</a>
         <a href="#faq">Questions</a>
+        <a class="button small ghost" href="iphone.html" data-iphone-link>For iPhone</a>
         <a class="button small" href="https://github.com/kswork432-ai/brimwise/releases/latest/download/brimwise.apk" download>Download</a>
       </nav>
     </div>
@@ -381,10 +382,6 @@
             <summary>Does it work in Hindi?</summary>
             <p>Fully. Switch between English and हिन्दी anytime, and speak your expenses in either.</p>
           </details>
-          <details class="glass">
-            <summary>Is there an iPhone version?</summary>
-            <p>Yes. Open Brimwise in Safari and add it to your home screen. It is free and needs no App Store. <a href="iphone.html">See how</a>.</p>
-          </details>
         </div>
       </section>
 
@@ -436,6 +433,8 @@
           var label = a.lastChild;
           if (label && label.nodeType === 3) label.textContent = label.textContent.replace('Download for Android', 'Get it on iPhone').replace('Download', 'Get it');
         });
+        // The download button already leads there, so one iPhone button is enough.
+        document.querySelectorAll('[data-iphone-link]').forEach(function (a) { a.remove(); });
       }
     </script>
     <script>
