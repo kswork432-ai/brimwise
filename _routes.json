@@ -12,6 +12,7 @@
     "/app/manifest.webmanifest",
     "/app/metadata.json",
     "/app/index.html",
-    "/app/zxing_reader.wasm"
+    "/app/zxing_reader.wasm",
+    "/app/sw.js"
   ]
 }
