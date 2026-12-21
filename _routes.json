@@ -1,6 +1,8 @@
 {
   "version": 1,
-  "include": ["/app/*"],
+  "include": [
+    "/app/*"
+  ],
   "exclude": [
     "/app/",
     "/app/_expo/*",
@@ -9,6 +11,7 @@
     "/app/icon.png",
     "/app/manifest.webmanifest",
     "/app/metadata.json",
-    "/app/index.html"
+    "/app/index.html",
+    "/app/zxing_reader.wasm"
   ]
 }
