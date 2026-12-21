@@ -1,0 +1,6 @@
+# The site moved to Cloudflare Pages. Anyone opening the old Netlify address is sent there.
+[[redirects]]
+  from = "/*"
+  to = "https://brimwise.pages.dev/:splat"
+  status = 301
+  force = true

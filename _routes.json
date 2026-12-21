@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "include": ["/app/*"],
+  "exclude": [
+    "/app/",
+    "/app/_expo/*",
+    "/app/assets/*",
+    "/app/favicon.ico",
+    "/app/icon.png",
+    "/app/manifest.webmanifest",
+    "/app/metadata.json",
+    "/app/index.html"
+  ]
+}
