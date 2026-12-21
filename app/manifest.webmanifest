@@ -1,0 +1,18 @@
+{
+  "name": "Brimwise",
+  "short_name": "Brimwise",
+  "description": "Every rupee, accounted for.",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#06171C",
+  "theme_color": "#06171C",
+  "icons": [
+    {
+      "src": "/app/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

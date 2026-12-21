@@ -1021,6 +1021,45 @@ footer .brand {
   color: var(--text);
 }
 
+.doc .summary ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.3rem;
+}
+
+.doc h3 {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.4rem;
+}
+
+.doc b {
+  color: var(--text);
+}
+
+.doc li {
+  margin: 0.3rem 0;
+}
+
+.doc code {
+  font-size: 0.85em;
+  word-break: break-all;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.4rem;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.alt {
+  margin: 1rem 0 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+.alt a {
+  color: var(--accent);
+  font-weight: 650;
+}
+
 /* Film */
 
 .film {
