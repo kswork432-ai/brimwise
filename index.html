@@ -425,19 +425,6 @@
       }
     </script>
     <script>
-      // An iPhone cannot install the Android app, so its download buttons lead to the web app.
-      if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
-        document.querySelectorAll('a[href$="brimwise.apk"]').forEach(function (a) {
-          a.removeAttribute('download');
-          a.href = 'iphone.html';
-          var label = a.lastChild;
-          if (label && label.nodeType === 3) label.textContent = label.textContent.replace('Download for Android', 'Get it on iPhone').replace('Download', 'Get it');
-        });
-        // The download button already leads there, so one iPhone button is enough.
-        document.querySelectorAll('[data-iphone-link]').forEach(function (a) { a.remove(); });
-      }
-    </script>
-    <script>
       (function () {
         var v = document.getElementById('film-video');
         var buttons = document.querySelectorAll('.lang button');
